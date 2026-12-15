@@ -3,147 +3,262 @@
 
 {% block content %}
 <style>
-    .join-outer {
-        min-height: calc(100vh - 56px - 64px);
+    .join-wrap {
+        min-height: calc(100vh - 60px - 72px);
         display: flex;
         align-items: center;
         justify-content: center;
     }
-    .join-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 40px;
+
+    .join-container {
+        display: flex;
+        gap: 48px;
+        align-items: center;
         width: 100%;
-        max-width: 420px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        max-width: 820px;
     }
 
-    .join-room-badge {
-        display: inline-flex;
+    /* Left panel */
+    .join-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .join-info-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--accent);
+        margin-bottom: 4px;
+    }
+    .join-info h1 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        line-height: 1.25;
+        background: linear-gradient(135deg, #fff 0%, #94a3c0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .join-info p {
+        color: var(--text2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+    .feature-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .feature-item {
+        display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
+        font-size: 0.82rem;
+        color: var(--text2);
+    }
+    .feature-icon {
+        width: 28px; height: 28px;
         background: var(--surface2);
         border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 8px 14px;
-        margin-bottom: 24px;
-    }
-    .join-room-badge .badge-icon {
-        width: 28px; height: 28px;
-        background: linear-gradient(135deg, var(--accent2), var(--accent));
-        border-radius: 6px;
+        border-radius: 7px;
         display: flex; align-items: center; justify-content: center;
         font-size: 0.85rem;
-        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    /* Divider */
+    .join-divider {
+        width: 1px;
+        height: 240px;
+        background: linear-gradient(to bottom, transparent, var(--border2), transparent);
+        flex-shrink: 0;
+    }
+
+    /* Card */
+    .join-card {
+        flex: 1;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px;
+        box-shadow: var(--shadow-lg), 0 0 0 1px rgba(79,142,247,0.05);
+        position: relative;
+        overflow: hidden;
+    }
+    .join-card::before {
+        content: '';
+        position: absolute;
+        top: -60px; right: -60px;
+        width: 160px; height: 160px;
+        background: radial-gradient(circle, rgba(79,142,247,0.1) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    /* Room badge */
+    .room-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface2);
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+    .room-badge-icon {
+        width: 32px; height: 32px;
+        background: linear-gradient(135deg, var(--accent3), var(--accent));
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 800;
         color: #fff;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(37,99,235,0.4);
     }
-    .join-room-badge .badge-info .badge-name {
-        font-size: 0.875rem;
-        font-weight: 600;
-    }
-    .join-room-badge .badge-info .badge-slug {
-        font-size: 0.72rem;
-        color: var(--muted);
-    }
+    .room-badge-text .rbt-name { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .room-badge-text .rbt-slug { font-size: 0.72rem; color: var(--muted); font-family: monospace; }
 
-    .join-card h2 {
-        font-size: 1.4rem;
-        font-weight: 700;
-        margin-bottom: 6px;
-    }
-    .join-card .subtitle {
-        color: var(--muted);
-        font-size: 0.875rem;
-        margin-bottom: 28px;
-    }
+    .join-card h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 5px; }
+    .join-card .sub { font-size: 0.82rem; color: var(--text2); margin-bottom: 26px; }
 
-    .form-group { margin-bottom: 20px; }
-    .form-group label {
+    /* Form */
+    .field { margin-bottom: 20px; }
+    .field label {
         display: block;
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text2);
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.8px;
         margin-bottom: 8px;
     }
-    .form-group input {
+    .input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .input-icon {
+        position: absolute;
+        left: 13px;
+        font-size: 1rem;
+        pointer-events: none;
+        opacity: 0.6;
+    }
+    .field input {
         width: 100%;
         background: var(--surface2);
         border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 11px 14px;
+        border-radius: var(--radius-sm);
+        padding: 12px 14px 12px 38px;
         color: var(--text);
         font-size: 0.95rem;
         font-family: inherit;
+        font-weight: 500;
         outline: none;
         transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .form-group input::placeholder { color: var(--muted); }
-    .form-group input:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+    .field input::placeholder { color: var(--muted); font-weight: 400; }
+    .field input:focus {
+        border-color: var(--accent2);
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        background: var(--surface3);
     }
 
     .btn-enter {
         width: 100%;
-        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        background: linear-gradient(135deg, var(--accent3) 0%, var(--accent) 100%);
         color: #fff;
         border: none;
-        border-radius: 8px;
-        padding: 12px;
+        border-radius: var(--radius-sm);
+        padding: 13px;
         font-size: 0.95rem;
         font-weight: 700;
         font-family: inherit;
         cursor: pointer;
-        transition: opacity 0.15s, transform 0.1s;
-        letter-spacing: 0.3px;
+        letter-spacing: 0.2px;
+        transition: all 0.15s;
+        box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
     }
-    .btn-enter:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-enter:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.55); }
     .btn-enter:active { transform: translateY(0); }
 
-    .back-link {
-        display: block;
-        text-align: center;
-        margin-top: 16px;
-        font-size: 0.8rem;
-        color: var(--muted);
+    .back { text-align: center; margin-top: 16px; font-size: 0.78rem; color: var(--muted); }
+    .back a { color: var(--accent); font-weight: 500; }
+
+    @media (max-width: 640px) {
+        .join-container { flex-direction: column; gap: 28px; }
+        .join-divider { width: 100%; height: 1px; }
+        .join-info { text-align: center; }
+        .feature-list { align-items: center; }
     }
-    .back-link a { color: var(--accent); }
 </style>
 
-<div class="join-outer">
-    <div class="join-card">
-        <div class="join-room-badge">
-            <div class="badge-icon">{{ chatroom.name|slice:":1"|upper }}</div>
-            <div class="badge-info">
-                <div class="badge-name">{{ chatroom.name }}</div>
-                <div class="badge-slug"># {{ chatroom.slug }}</div>
+<div class="join-wrap">
+    <div class="join-container">
+
+        <!-- Left info -->
+        <div class="join-info">
+            <div>
+                <div class="join-info-label">Real-time Chat</div>
+                <h1>Join the conversation</h1>
+            </div>
+            <p>Pick a name and start chatting instantly. No sign-up, no password — just jump right in.</p>
+            <div class="feature-list">
+                <div class="feature-item"><div class="feature-icon">⚡</div> Messages delivered in milliseconds</div>
+                <div class="feature-item"><div class="feature-icon">💾</div> Full chat history saved automatically</div>
+                <div class="feature-item"><div class="feature-icon">👥</div> See who joins and leaves in real time</div>
+                <div class="feature-item"><div class="feature-icon">🔒</div> No account required</div>
             </div>
         </div>
 
-        <h2>Join Room</h2>
-        <p class="subtitle">Choose a display name to start chatting.</p>
+        <div class="join-divider"></div>
 
-        <form method="post">
-            {% csrf_token %}
-            <div class="form-group">
-                <label for="username">Display name</label>
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="e.g. Alice"
-                    maxlength="40"
-                    autofocus
-                    required
-                />
+        <!-- Card -->
+        <div class="join-card">
+            <div class="room-badge">
+                <div class="room-badge-icon">{{ chatroom.name|slice:":1"|upper }}</div>
+                <div class="room-badge-text">
+                    <div class="rbt-name">{{ chatroom.name }}</div>
+                    <div class="rbt-slug">#{{ chatroom.slug }}</div>
+                </div>
             </div>
-            <button type="submit" class="btn-enter">Enter Room →</button>
-        </form>
 
-        <p class="back-link"><a href="/rooms/">← Back to all rooms</a></p>
+            <h2>Choose your name</h2>
+            <p class="sub">This is how others will see you in the room.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="username">Display name</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="e.g. Alice"
+                            maxlength="40"
+                            autofocus
+                            required
+                        />
+                    </div>
+                </div>
+                <button type="submit" class="btn-enter">
+                    Enter Room
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 8h10M9 4l4 4-4 4"/>
+                    </svg>
+                </button>
+            </form>
+
+            <p class="back"><a href="/rooms/">← Back to all rooms</a></p>
+        </div>
+
     </div>
 </div>
 {% endblock %}
