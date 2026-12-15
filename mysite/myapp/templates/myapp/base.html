@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}ChatApp{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:        #0d1117;
+            --surface:   #161b22;
+            --surface2:  #21262d;
+            --border:    #30363d;
+            --accent:    #58a6ff;
+            --accent2:   #1f6feb;
+            --own-bg:    #1f6feb;
+            --other-bg:  #21262d;
+            --text:      #e6edf3;
+            --muted:     #8b949e;
+            --danger:    #f85149;
+            --success:   #3fb950;
+            --radius:    12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+        /* Nav */
+        nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .nav-logo .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+        .nav-links { display: flex; gap: 8px; align-items: center; }
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.875rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+        /* Page wrapper */
+        .page { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-logo" href="/rooms/">
+            <div class="logo-icon">💬</div>
+            ChatApp
+        </a>
+        <div class="nav-links">
+            <a href="/rooms/">Rooms</a>
+            <a href="/admin/">Admin</a>
+        </div>
+    </nav>
+    <div class="page">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

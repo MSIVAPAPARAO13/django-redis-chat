@@ -1,0 +1,149 @@
+{% extends "myapp/base.html" %}
+{% block title %}Join {{ chatroom.name }} · ChatApp{% endblock %}
+
+{% block content %}
+<style>
+    .join-outer {
+        min-height: calc(100vh - 56px - 64px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .join-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .join-room-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 14px;
+        margin-bottom: 24px;
+    }
+    .join-room-badge .badge-icon {
+        width: 28px; height: 28px;
+        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        border-radius: 6px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #fff;
+    }
+    .join-room-badge .badge-info .badge-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+    .join-room-badge .badge-info .badge-slug {
+        font-size: 0.72rem;
+        color: var(--muted);
+    }
+
+    .join-card h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+    .join-card .subtitle {
+        color: var(--muted);
+        font-size: 0.875rem;
+        margin-bottom: 28px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+    }
+    .form-group input {
+        width: 100%;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 14px;
+        color: var(--text);
+        font-size: 0.95rem;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-group input::placeholder { color: var(--muted); }
+    .form-group input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(88,166,255,0.15);
+    }
+
+    .btn-enter {
+        width: 100%;
+        background: linear-gradient(135deg, var(--accent2), var(--accent));
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: opacity 0.15s, transform 0.1s;
+        letter-spacing: 0.3px;
+    }
+    .btn-enter:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-enter:active { transform: translateY(0); }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 16px;
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+    .back-link a { color: var(--accent); }
+</style>
+
+<div class="join-outer">
+    <div class="join-card">
+        <div class="join-room-badge">
+            <div class="badge-icon">{{ chatroom.name|slice:":1"|upper }}</div>
+            <div class="badge-info">
+                <div class="badge-name">{{ chatroom.name }}</div>
+                <div class="badge-slug"># {{ chatroom.slug }}</div>
+            </div>
+        </div>
+
+        <h2>Join Room</h2>
+        <p class="subtitle">Choose a display name to start chatting.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Display name</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="e.g. Alice"
+                    maxlength="40"
+                    autofocus
+                    required
+                />
+            </div>
+            <button type="submit" class="btn-enter">Enter Room →</button>
+        </form>
+
+        <p class="back-link"><a href="/rooms/">← Back to all rooms</a></p>
+    </div>
+</div>
+{% endblock %}
