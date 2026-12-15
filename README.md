@@ -6,31 +6,74 @@ A real-time group chat application built with **Django**, **Django Channels**, *
 
 ## 📸 Screenshots
 
-### Rooms List
-> `http://127.0.0.1:8080/rooms/`
-
-![Rooms List](screenshots/rooms.png)
+> **Note:** Replace the images below with real screenshots by saving them to the `screenshots/` folder and pushing to GitHub.
 
 ---
 
-### Join a Room
-> `http://127.0.0.1:8080/rooms/<slug>/join/`
+### 🏠 Rooms List
+**URL:** `http://127.0.0.1:8080/rooms/`
 
-![Join Room](screenshots/join.png)
+<p align="center">
+  <img src="https://placehold.co/900x500/0d1117/58a6ff?text=Rooms+List+Page" alt="Rooms List" width="900"/>
+</p>
 
----
-
-### Live Chat Room
-> `http://127.0.0.1:8080/rooms/<slug>/`
-
-![Chat Room](screenshots/chat.png)
+Browse all available chat rooms. Each card shows the room name, slug, member count, and a Join button.
 
 ---
 
-### Admin Panel
-> `http://127.0.0.1:8080/admin/`
+### 🚪 Join a Room
+**URL:** `http://127.0.0.1:8080/rooms/<slug>/join/`
 
-![Admin Panel](screenshots/admin.png)
+<p align="center">
+  <img src="https://placehold.co/900x500/0d1117/58a6ff?text=Join+Room+Page" alt="Join Room" width="900"/>
+</p>
+
+Enter a display name to join the room. No account required — name is stored in your session.
+
+---
+
+### 💬 Live Chat Room
+**URL:** `http://127.0.0.1:8080/rooms/<slug>/`
+
+<p align="center">
+  <img src="https://placehold.co/900x500/0d1117/58a6ff?text=Live+Chat+Room" alt="Chat Room" width="900"/>
+</p>
+
+Real-time chat with WebSocket. Your messages appear on the right (blue), others on the left. System join/leave notices shown in the centre.
+
+---
+
+### ⚙️ Admin Panel
+**URL:** `http://127.0.0.1:8080/admin/`
+
+<p align="center">
+  <img src="https://placehold.co/900x500/0d1117/58a6ff?text=Django+Admin+Panel" alt="Admin Panel" width="900"/>
+</p>
+
+Create and manage chat rooms, view all messages and members.
+
+---
+
+### How to add real screenshots
+
+1. Run the app and take screenshots of each page
+2. Save them as:
+   ```
+   screenshots/rooms.png
+   screenshots/join.png
+   screenshots/chat.png
+   screenshots/admin.png
+   ```
+3. Update the image tags in this README to point to the local files:
+   ```markdown
+   ![Rooms List](screenshots/rooms.png)
+   ```
+4. Commit and push:
+   ```bash
+   git add screenshots/ README.md
+   git commit -m "add real screenshots"
+   git push
+   ```
 
 ---
 
